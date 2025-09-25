@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Umer Nasir — Game Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Umer Nasir — Unity / VR / Mobile game developer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070a0f;
+      --panel: #0e1220;
+      --panel-2: #0a0f1a;
+      --text: #e6f0ff;
+      --muted: #9fb2c8;
+      --accent: #22d3ee; /* cyan */
+      --accent-2: #a78bfa; /* purple */
+      --accent-3: #f472b6; /* pink */
+      --ring: rgba(34, 211, 238, .35);
+    }
+    * { box-sizing: border-box }
+    html, body { margin:0; padding:0; background: radial-gradient(1200px 600px at 10% -10%, rgba(167,139,250,.15), transparent 40%), radial-gradient(900px 600px at 110% -20%, rgba(34,211,238,.12), transparent 45%), var(--bg); color: var(--text); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif; }
+    a { color: #a5b4fc; text-decoration: none }
+    a:hover { text-decoration: underline }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+    header { display:flex; align-items:center; justify-content:space-between; gap: 16px; padding: 14px 0 8px; position: sticky; top: 0; z-index: 20; backdrop-filter: blur(8px); background: linear-gradient(180deg, rgba(7,10,15,.9), rgba(7,10,15,.5) 60%, transparent); }
+
+    .brand { display:flex; align-items:center; gap: 14px; }
+    .logo { width: 54px; height: 54px; border-radius: 14px; display:grid; place-items:center; background: conic-gradient(from 180deg at 50% 50%, var(--accent), var(--accent-2), var(--accent-3), var(--accent)); box-shadow: 0 8px 30px rgba(34,211,238,.25); font-weight: 800; font-family: Poppins, Inter, sans-serif; letter-spacing: .5px; }
+    .logo span { background: #070a0f; padding: 8px 10px; border-radius: 10px; }
+    .title h1 { margin: 0; font-size: 26px; font-family: Poppins, Inter, sans-serif; letter-spacing: .3px; }
+    .title p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+
+    .contact { display:flex; flex-wrap:wrap; gap: 8px; }
+    .pill { display:inline-flex; align-items:center; gap:10px; padding: 8px 12px; border-radius: 999px; border: 1px solid #1c2844; background: #0a0f1a; color:#cfe3ff; font-size:12px; }
+
+    .hero { margin-top: 20px; border:1px solid #1a2440; background: linear-gradient(180deg, rgba(15,22,39,.7), rgba(10,15,26,.65)); border-radius: 18px; padding: 28px; position: relative; overflow:hidden; }
+    .hero:before { content:""; position:absolute; inset:-2px; background: conic-gradient(from 0deg, rgba(34,211,238,.2), rgba(167,139,250,.2), rgba(244,114,182,.2), rgba(34,211,238,.2)); filter: blur(30px); z-index:0; }
+    .hero > * { position: relative; z-index: 1; }
+
+    .hero h2 { margin: 0 0 6px; font-size: 34px; font-family: Poppins, Inter, sans-serif; }
+    .hero p { margin: 0; color: var(--muted); }
+
+    .toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top: 14px; flex-wrap:wrap; }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; }
+    .chip { padding: 7px 12px; border-radius:999px; border:1px solid #223157; background: #0b1220; color:#cfe3ff; font-size:12px; cursor:pointer; }
+    .chip.active { outline:2px solid var(--ring); border-color:#2a3f75; }
+
+    .actions { display:flex; gap:10px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:12px; border:1px solid #213059; background: #0d1529; color:#e6f0ff; font-size:13px; text-decoration:none; }
+    .btn.primary { border-color:#274b6b; background: linear-gradient(135deg, rgba(34,211,238,.15), rgba(167,139,250,.15)); box-shadow: 0 10px 25px rgba(34,211,238,.14); }
+
+    .grid { display:grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-top: 20px; }
+
+    .card { grid-column: span 12; position:relative; border:1px solid #1a2440; background: radial-gradient(600px 300px at 0% 0%, rgba(34,211,238,.08), transparent 35%), radial-gradient(600px 300px at 100% 0%, rgba(167,139,250,.08), transparent 35%), var(--panel); border-radius: 18px; padding: 18px; transition: transform .2s ease, border-color .2s ease; }
+    .card:hover { transform: translateY(-2px); border-color:#2a3a64; }
+
+    .card h3 { margin: 0 0 6px; font-size: 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .badge { padding: 3px 8px; border-radius: 999px; border:1px solid #274b6b; color:#91eaff; font-size:11px; }
+    .meta { color: var(--muted); font-size: 13px; }
+    .tags { display:flex; gap:8px; flex-wrap:wrap; margin-top: 8px; }
+    .tag { font-size:11px; padding:5px 8px; border-radius: 999px; border:1px solid #27375f; background:#0b1220; color:#9fb2c8; }
+    .desc { margin: 10px 0 0; color:#d7e6ff; font-size:14px; }
+
+    .card .links { display:flex; gap:10px; margin-top: 10px; }
+
+    .note { grid-column: span 12; border:1px dashed #233357; background: #0a1222; border-radius: 16px; padding: 16px; color:#bcd1f2; font-size:14px; }
+
+    .footer { text-align:center; color: var(--muted); font-size: 12px; margin: 28px 0; }
+
+    @media (min-width: 760px) { .card { grid-column: span 6 } }
+    @media (min-width: 1040px) { .card { grid-column: span 4 } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo"><span>UN</span></div>
+        <div class="title">
+          <h1>Umer Nasir</h1>
+          <p>Unity / VR / Mobile Game Developer — C#, Gameplay, Monetization</p>
+        </div>
+      </div>
+      <div class="contact">
+        <div class="pill">📍 Sharjah, UAE</div>
+        <div class="pill"> +971 52 342 9454 </div>
+        <a class="pill" href="mailto:umernasir.edu@gmail.com">✉️ umernasir.edu@gmail.com</a>
+        <a class="pill" href="https://www.linkedin.com/authwall?trk=bf&trkInfo=AQHKtw2HnseTqwAAAZmA0mCYLKX63mFgTpXjQT98WP1baNw5NSWPsdjUpgfZveXpO-LnyhUlSzypQTSrKvHWKbbQXygyOEF69Fe7_eypwmrravN-jiMS7g1xVtqUA3n3abQCwx8=&original_referer=&sessionRedirect=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fmun0345%2F" title="LinkedIn">🔗 LinkedIn</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h2>Game Portfolio</h2>
+      <p>Across these shipped titles I’ve delivered gameplay and production systems with Unity 3D & C#, Cinemachine, Inverse Kinematics (IK), RFPS, Invector & custom controllers, Unity NavMesh/AI, Animation Events, and Fibrum VR SDK for VR. Integrations include Web API and Web3 (MetaMask/NFT). Features span runtime downloadable content, ads & IAP monetization, weapon upgrades, user profiles, voice-overs, and time‑boxed missions—deployed to the App Store and Google Play</p>
+      <div class="toolbar">
+        <div class="chips" id="chips"></div>
+        <!-- <div class="actions">
+          <a class="btn" href="#projects">⬇️ Jump to Projects</a>
+          <a class="btn primary" href="#" title="Download CV">📄 Download CV</a>
+        </div> -->
+      </div>
+    </section>
+
+    <section id="projects" class="grid"></section>
+
+    <p class="footer">© <span id="year"></span> Umer Nasir, Game Developer. </p>
+  </div>
+
+  <script>
+    const projects = [
+      {
+        title: "Sniper OPS — 3D Shooting Game",
+        badges: ["Team Project", "FPS"],
+        overview: "Multi‑mode FPS with downloadable levels during gameplay to keep content fresh.",
+        tech: ["Unity 3D", "C#", "Cinemachine", "IK", "RFPS", "Animation Events"],
+        features: [
+          "Daily rewards & subscription offers",
+          "IAP (guns, gold packs, cash packs) incl. Piggy Bank",
+          "Weapon upgrades & user profiles",
+          "Headshot detection, cinematic slomo, VO on start/fail",
+        ],
+        link: { href: "https://apps.apple.com/", label: "App Store (Sniper OPS)" }
+      },
+      {
+        title: "Cyber Battle — Space Shooter (NFT‑Enabled)",
+        badges: ["Web3", "Space Shooter"],
+        overview: "NFT‑based space shooter; Survival mode completed, Multiplayer pending.",
+        tech: ["Unity 3D", "C#", "Web API"],
+        features: [
+          "MetaMask wallet connectivity",
+          "NFT ship purchasing",
+        ],
+        link: null
+      },
+      {
+        title: "Life at Prison Simulator: New Jail Games (2021)",
+        badges: ["Simulation"],
+        overview: "Task‑based prison life sim; complete objectives to progress.",
+        tech: ["Unity 3D", "C#", "Cinemachine", "IK", "Custom Character Controller", "Animation Events"],
+        features: [
+          "Ad support integration",
+          "Time‑constrained levels",
+        ],
+        link: { href: "https://play.google.com/store/apps/details?id=com.rvx.mtb.vr.bicycle.racing.simulator", label: "Google Play" }
+      },
+      {
+        title: "Superhero Rescue: Dragon Games",
+        badges: ["Action", "Simulation"],
+        overview: "Mission‑based gameplay with and without a dragon companion.",
+        tech: ["Unity 3D", "C#", "Cinemachine", "IK", "Invector Controller", "Dragon Controller", "Animation Events"],
+        features: ["Ads integration", "Time‑constrained levels"],
+        link: null
+      },
+      {
+        title: "VR — MTB Downhill Bicycle Racing",
+        badges: ["VR", "Cycling"],
+        overview: "10‑level VR cycling sim; ride to destination while avoiding obstacles.",
+        tech: ["Unity 3D", "C#", "Custom Cycle Controller", "Fibrum VR SDK"],
+        features: ["VR & Simple modes", "Ads integration", "Time‑constrained levels"],
+        link: { href: "https://play.google.com/store/apps/details?id=com.rvx.mtb.vr.bicycle.racing.simulator", label: "Google Play" }
+      },
+      {
+        title: "City Sniper Target Shooter 3D",
+        badges: ["FPS"],
+        overview: "8‑level sniper shooter delivered in 14 working days; distinct mission objectives.",
+        tech: ["Unity 3D", "C#", "Advanced Sniper Kit", "Unity NavMesh"],
+        features: ["AI characters", "Custom animations", "Ads & IAP", "Time‑boxed missions"],
+        link: { href: "https://apps.apple.com/app/id1437804258", label: "App Store" }
+      },
+      {
+        title: "Real Deer Hunting — The Huntsman",
+        badges: ["Hunting", "Simulation"],
+        overview: "Knife‑based deer hunting while avoiding predators (lions/crocodiles); 8 levels built in 14 days.",
+        tech: ["Unity 3D", "C#", "AI", "Unity NavMesh"],
+        features: ["Fully AI wildlife", "Animations", "Ads & IAP", "Time‑constrained missions"],
+        link: { href: "https://apps.apple.com/us/app/real-deer-hunting-the-huntsman/id1415918754", label: "App Store" }
+      },
+      {
+        title: "Air Strike Pro 2019: Sky War",
+        badges: ["Air Combat"],
+        overview: "Arcade air‑combat shooter with 8 levels delivered in 5 working days.",
+        tech: ["Unity 3D", "C#", "Air Strike Starter Kit"],
+        features: ["AI enemies", "Animations", "Ads & IAP", "Time‑constrained levels"],
+        link: { href: "https://apps.apple.com/app/id1452773304", label: "App Store" }
+      },
+    ];
+
+    const extra = {
+      title: "Additional Work — Teen Patti (Multiplayer)",
+      overview: "Contributed to a real‑time multiplayer card game using a Node.js backend.",
+      tags: ["Multiplayer", "Node.js"],
+    };
+
+    const chips = document.getElementById('chips');
+    const grid = document.getElementById('projects');
+
+    const tagSet = new Set();
+    projects.forEach(p => p.badges?.forEach(t => tagSet.add(t)));
+
+    function renderChips() {
+      const all = ["All", ...Array.from(tagSet).sort()];
+      all.forEach((t, i) => {
+        const el = document.createElement('button');
+        el.className = 'chip' + (i===0 ? ' active' : '');
+        el.textContent = t;
+        el.onclick = () => {
+          document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+          el.classList.add('active');
+          renderCards(t === 'All' ? null : t);
+        };
+        chips.appendChild(el);
+      });
+    }
+
+    function cardTemplate(p) {
+      const tags = (p.tech || []).map(t => `<span class="tag">${t}</span>`).join('');
+      const feats = (p.features || []).map(f => `<li>${f}</li>`).join('');
+      return `
+        <article class="card" data-badges="${(p.badges||[]).join(',')}">
+          <h3>${p.title} ${p.badges?.[0] ? `<span class='badge'>${p.badges[0]}</span>` : ''}</h3>
+          <div class="meta">${p.overview}</div>
+          <div class="tags">${tags}</div>
+          <ul class="desc">${feats}</ul>
+          <div class="links">
+            ${p.link ? `<a class="btn primary" href="${p.link.href}" target="_blank" rel="noopener">🔗 ${p.link.label}</a>` : ''}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCards(filter=null) {
+      grid.innerHTML = projects
+        .filter(p => !filter || (p.badges||[]).includes(filter))
+        .map(cardTemplate)
+        .join('') + `
+        <div class='note'>
+          <strong>${extra.title}</strong><br />
+          ${extra.overview}<br />
+          <span class='tag' style='margin-top:8px; display:inline-block;'>${extra.tags[0]}</span>
+          <span class='tag'>${extra.tags[1]}</span>
+        </div>`;
+    }
+
+    renderChips();
+    renderCards();
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
